@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>The Professional Journey | Varun Sagithya S M</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#080808;--card:#151515;--gold:#D4AF37;--gold2:#F5D76E;--mute:#9a9a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--ink);color:#e8e6e1;font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+::selection{background:var(--gold);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.display{font-family:'Cormorant Garamond',Georgia,serif}
+.gold-text{background:linear-gradient(100deg,#D4AF37 10%,#F5D76E 45%,#D4AF37 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.22)}
+.card{background:var(--card);border:1px solid rgba(212,175,55,.25);border-radius:14px;transition:border-color .3s,box-shadow .3s,transform .15s}
+.card:hover{border-color:var(--gold);box-shadow:0 0 28px rgba(212,175,55,.28)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:999px;font-weight:700;transition:.3s}
+.btn-gold{color:var(--ink);background:linear-gradient(100deg,var(--gold),var(--gold2));box-shadow:0 0 18px rgba(212,175,55,.35)}
+.btn-gold:hover{box-shadow:0 0 36px rgba(245,215,110,.7);transform:translateY(-2px)}
+.btn-line{color:var(--gold2);border:1px solid var(--gold)}
+.btn-line:hover{background:rgba(212,175,55,.12);box-shadow:0 0 24px rgba(212,175,55,.4);transform:translateY(-2px)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:72rem;margin:0 auto;padding:6rem 1.25rem}
+h2.title{font-size:clamp(2.4rem,6vw,3.8rem);overflow:hidden;padding:.1em 0}
+h2.title span{display:inline-block}
+.sub{color:var(--mute);max-width:36rem;margin:.6rem 0 3rem}
+h3.group{font-size:2rem;color:#fff;margin:0 0 1.5rem;padding-left:1rem;border-left:2px solid var(--gold)}
+.grid{display:grid;gap:1.25rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pad{padding:1.5rem}
+.card h4{font-size:1.1rem;color:#fff}
+.card .t{font-size:1.6rem;color:var(--gold2);margin-bottom:.6rem}
+.card p,.card li{color:#b9b9b9;font-size:.95rem}
+.card ul{list-style:none}.card li{display:flex;gap:.7rem;margin:.4rem 0}
+.card li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:.6rem;flex:none}
+svg.i{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.4;margin-bottom:1rem}
+.reveal{opacity:0;transform:translateY(34px)}
+/* overlays */
+#intro,#profiles{position:fixed;inset:0;z-index:50;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
+#profiles{display:none;z-index:49}
+#intro .site{color:var(--gold);font-size:.85rem;letter-spacing:.35em;opacity:0}
+#intro h1{font-size:clamp(3rem,10vw,6.5rem);margin-top:2rem;filter:drop-shadow(0 0 22px rgba(212,175,55,.45))}
+#intro .w{display:inline-block;margin:0 .2em}
+#intro .ch{display:inline-block;opacity:0}
+#intro .line{height:1px;width:min(20rem,70vw);background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-top:2rem;transform:scaleX(0)}
+#intro .tag{margin-top:1.4rem;color:#cfcfcf;opacity:0}
+#skip{position:absolute;bottom:1.5rem;right:1.5rem;color:var(--mute);font-size:.85rem}#skip:hover{color:var(--gold)}
+#profiles h1{font-size:clamp(2.6rem,7vw,4.2rem);margin-bottom:3rem}
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+@media(min-width:768px){.plist{grid-template-columns:repeat(4,1fr);gap:2.5rem}}
+.prof{display:flex;flex-direction:column;align-items:center;gap:.8rem;transition:transform .3s}
+.prof:hover{transform:scale(1.08)}
+.prof .box{width:8rem;height:8rem;border-radius:18px;background:var(--card);border:2px solid transparent;display:flex;align-items:center;justify-content:center;transition:.3s}
+.prof:hover .box,.prof:focus-visible .box{border-color:var(--gold);box-shadow:0 0 40px rgba(212,175,55,.55)}
+.prof svg{width:3.2rem;height:3.2rem;stroke:#666;fill:none;stroke-width:1.3;transition:.3s}
+.prof:hover svg{stroke:var(--gold2)}
+.prof small{color:#777;margin-top:-.4rem}
+@media(min-width:640px){.prof .box{width:9rem;height:9rem}}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:40;border-width:0 0 1px}
+nav{max-width:80rem;margin:0 auto;height:64px;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between}
+nav .logo{font-size:1.2rem;letter-spacing:.04em}
+nav ul{display:none;list-style:none;gap:1.4rem;align-items:center;font-size:.9rem}
+nav ul a{color:#ccc}nav ul a:hover{color:var(--gold2)}
+#burger{color:var(--gold);font-size:1.6rem}
+#mnav{display:none;flex-direction:column;gap:.7rem;padding:0 1.25rem 1.2rem;background:rgba(8,8,8,.96)}
+#mnav.open{display:flex}
+@media(min-width:1024px){nav ul{display:flex}#burger,#mnav{display:none!important}}
+/* hero */
+#hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding-top:5rem;
+background:radial-gradient(ellipse at 70% 30%,rgba(212,175,55,.2),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(245,215,110,.08),transparent 50%)}
+#hero .wrap{padding-top:2rem;padding-bottom:2rem;display:grid;gap:3rem;align-items:center;width:100%}
+@media(min-width:768px){#hero .wrap{grid-template-columns:1.2fr 1fr}}
+.badge{display:inline-block;border-radius:999px;padding:.35rem 1rem;color:var(--gold2);font-size:.9rem}
+#hero h1{font-size:clamp(3rem,8vw,5rem);line-height:1.05;margin-top:1.4rem;font-weight:600}
+.photo{justify-self:center;width:16rem;height:20rem;border-radius:2rem;padding:3px;background:linear-gradient(135deg,var(--gold2),var(--gold),transparent);box-shadow:0 0 60px rgba(212,175,55,.4);animation:float 6s ease-in-out infinite}
+@media(min-width:640px){.photo{width:20rem;height:26rem}}
+.photo div{width:100%;height:100%;border-radius:calc(2rem - 3px);background:var(--card);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo span{font-size:6rem}
+@keyframes float{50%{transform:translateY(-12px)}}
+/* toolkit */
+.tool{text-align:center;padding:1.3rem}
+.tool .ic{width:3.5rem;height:3.5rem;border-radius:50%;margin:0 auto .8rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(212,175,55,.35)}
+.tool .ic svg{margin:0;stroke:var(--gold2);width:26px;height:26px}
+.tool small{display:block;color:var(--gold);font-size:.78rem}
+/* carousel */
+.ctrl{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.arrows{display:none;gap:.5rem;margin-bottom:3rem}
+@media(min-width:640px){.arrows{display:flex}}
+.arrows button{padding:.7rem}
+#track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.5rem}
+.proj{flex:none;width:17rem;scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:640px){.proj{width:20rem}}
+.proj:hover{transform:translateY(-6px) scale(1.03)}
+.thumb{height:9rem;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1c1708,#2b2209 50%,#151515)}
+.thumb svg{margin:0;width:46px;height:46px;opacity:.7}
+.pill{position:absolute;top:.75rem;font-size:.75rem;border-radius:999px;padding:.2rem .75rem}
+.pill.l{left:.75rem;color:var(--gold2)}
+.pill.r{right:.75rem;background:var(--gold);color:var(--ink);font-weight:700;padding:.1rem .6rem}
+.proj .body{padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.proj .body b{color:var(--gold2)}
+.proj .btn{margin-top:auto;align-self:flex-start;padding:.5rem 1.2rem;font-size:.9rem}
+#modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:1.25rem}
+#modal.open{display:flex}
+#modal .card{max-width:32rem;width:100%;padding:1.8rem;position:relative;border-color:var(--gold);max-height:90vh;overflow:auto}
+#mx{position:absolute;top:.8rem;right:1rem;font-size:1.6rem;color:var(--mute)}
+/* timeline */
+.tl{position:relative;padding-left:2rem}
+.tl:before{content:"";position:absolute;left:11px;top:0;bottom:0;width:1px;background:linear-gradient(var(--gold),rgba(212,175,55,.5),transparent)}
+.ti{position:relative;margin-bottom:2rem}
+.ti:before{content:"";position:absolute;left:-2.05rem;top:1.4rem;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);box-shadow:0 0 14px rgba(212,175,55,.6)}
+.ti .yr{color:var(--gold);font-size:.85rem}
+@media(min-width:768px){
+.tl{padding-left:0}.tl:before{left:50%}
+.ti{width:50%;padding-right:3rem}.ti:nth-child(even){margin-left:50%;padding-right:0;padding-left:3rem}
+.ti:before{left:auto;right:-7px}.ti:nth-child(even):before{right:auto;left:-7px}
+.ti:nth-child(odd){text-align:right}}
+/* contact */
+.row{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem;word-break:break-all}
+.row .ic{width:2.75rem;height:2.75rem;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.row svg{margin:0;width:18px;height:18px;stroke:var(--gold2)}
+.row a:hover{color:var(--gold2)}
+form label{display:block;font-size:.9rem;color:#ccc;margin-bottom:1rem}
+form input,form textarea{width:100%;margin-top:.3rem;background:var(--ink);border:1px solid rgba(212,175,55,.3);border-radius:8px;padding:.75rem 1rem;color:#fff;font:inherit;outline:0;resize:none}
+form input:focus,form textarea:focus{border-color:var(--gold)}
+footer{position:relative;z-index:1;text-align:center;color:#666;font-size:.85rem;padding:0 0 3rem}
+#main{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- PAGE 1: INTRO -->
+<div id="intro">
+  <p class="site display" id="isite"></p>
+  <h1 class="display gold-text" id="iname"></h1>
+  <div class="line"></div>
+  <p class="tag" id="itag"></p>
+  <button id="skip">Skip intro</button>
+</div>
+
+<!-- PAGE 2: WHO'S WATCHING -->
+<div id="profiles">
+  <h1 class="display gold-text">Who's watching?</h1>
+  <div class="plist" id="plist"></div>
+</div>
+
+<div id="main">
+  <header class="glass">
+    <nav>
+      <a href="#hero" class="logo display gold-text" id="logo"></a>
+      <ul id="links"></ul>
+      <button id="burger" aria-label="Menu">&#9776;</button>
+    </nav>
+    <div id="mnav"></div>
+  </header>
+
+  <!-- PAGE 3: HERO -->
+  <section id="hero">
+    <div class="wrap">
+      <div>
+        <span class="badge glass" id="badge"></span>
+        <h1 class="display gold-text" id="hname"></h1>
+        <p style="font-size:1.3rem;color:#fff;margin-top:1rem">Marketing &amp; HR Enthusiast</p>
+        <p style="color:#c9c9c9;max-width:32rem;margin-top:1.2rem" id="hintro"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem">
+          <a href="#story" class="btn btn-gold">&#9654; Explore My Journey</a>
+          <a class="btn btn-line" id="dl1" download>&#8595; Download Resume</a>
+        </div>
+      </div>
+      <div class="photo"><div id="photo"></div></div>
+    </div>
+  </section>
+
+  <section id="story" class="wrap"></section>
+  <section id="expertise" class="wrap"></section>
+  <section id="toolkit" class="wrap"></section>
+  <section id="projects" class="wrap"></section>
+  <section id="education" class="wrap"></section>
+  <section id="achievements" class="wrap"></section>
+  <section id="contact" class="wrap"></section>
+  <footer id="foot"></footer>
+</div>
+
+<div id="modal"><div class="card"><button id="mx" aria-label="Close">&times;</button><div id="mbody"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* =====================================================
+   EDIT THIS OBJECT to change the website.
+   Facts come from the resume. TODO = your placeholder.
+   ===================================================== */
+const D = {
+  site: 'THE PROFESSIONAL JOURNEY',
+  tagline: 'Business Mindset. People Skills. Creative Thinking.',
+  name: 'Varun Sagithya S M',
+  badge: 'MBA Student',
+  photo: 'photo.jpg',                       // put photo.jpg beside this file
+  resume: 'Varun_Sagithya_Resume.pdf',      // put your resume PDF beside this file
+  intro: 'I am pursuing an MBA in Marketing and Human Resource. I enjoy understanding why people buy, how teams work, and how a brand can speak to both.',
+  email: 'reachvarunjazz@gmail.com',
+  phone: '+91 93426 50937',
+  location: 'Dharmapuri, Tamil Nadu, India',
+  linkedin: 'https://www.linkedin.com/in/varun-sagithya-a66790254',
+  github: '',                               // TODO: add your GitHub URL
+  profiles: [
+    {l:'Recruiter', n:'Education & resume', t:'education', i:'brief'},
+    {l:'Marketing', n:'Marketing skills', t:'expertise', i:'mega'},
+    {l:'Human Resources', n:'HR skills', t:'expertise', i:'users'},
+    {l:'My Journey', n:'My story', t:'story', i:'film'}],
+  story: {
+    about: 'I am an MBA student at Sri Venkateswara Institute of Information Technology and Management, Coimbatore, after completing a B.Com at Karpagam Academy of Higher Education. I am a fresher, and I learn best by doing: serving customers, running surveys and analysing the results.',
+    academic: ['MBA (Marketing & Human Resource), 2025-27. CGPA 7.87 up to the 1st semester.','B.Com (Commerce), 2022-25. CGPA 8.10/10.'],
+    aspire: 'I want to start my career in marketing or human resources, where I can use consumer insight and people skills to help a business grow.',
+    strengths: ['Customer handling and billing accuracy','Survey design and data analysis','Content creation with Canva and VN','Volunteering and team support'],
+    interests: ['Consumer behaviour','Digital and social media marketing','People and teams at work','Content creation']},
+  marketing: [['Digital Marketing','mega'],['Brand Management','crown'],['Consumer Behaviour','brain'],['Market Research','search'],['Marketing Strategy','target'],['Social Media Marketing','share']],
+  hr: [['Recruitment & Selection','check'],['Talent Management','star'],['Employee Engagement','heart'],['Training & Development','book'],['Performance Management','trend'],['Organizational Behaviour','users']],
+  tools: [['Microsoft Excel','table','Intermediate'],['Microsoft PowerPoint','slides'],['Microsoft Word','doc'],['Communication','chat'],['Leadership','crown'],['Teamwork','users'],['Problem Solving','puzzle'],['Presentation Skills','mic'],['Analytical Thinking','brain'],['Meta Business Suite','share'],['Canva','star'],['VN Video Editor','film']],
+  projects: [
+    {cat:'Business Research', title:'Impact of Electronic Payment System on Impulsive Buying', meta:'B.Com Project, 6th Semester | Jan-Mar 2025',
+     desc:'A consumer behaviour study on how digital payments influence unplanned purchases.',
+     obj:'Understand how electronic payment methods affect impulsive buying.',
+     find:['Primary data collected through Google Forms','Analysed in MS Excel and SPSS using correlation and regression','Key drivers: convenience, speed and promotional offers'], link:''},
+    {cat:'MBA Marketing Projects', ph:1, title:'Your Marketing Project', desc:'Add a marketing project from your MBA here.', obj:'TODO: state the objective.', find:['TODO: add key finding']},
+    {cat:'HR Case Studies', ph:1, title:'Your HR Case Study', desc:'Add an HR case study here.', obj:'TODO: state the objective.', find:['TODO: add key finding']},
+    {cat:'Academic Presentations', ph:1, title:'Your Presentation', desc:'Add an academic presentation here.', obj:'TODO: state the objective.', find:['TODO: add key finding']},
+    {cat:'Business Strategies', ph:1, title:'Your Business Strategy', desc:'Add a business strategy exercise here.', obj:'TODO: state the objective.', find:['TODO: add key finding']}],
+  edu: [
+    ['2025-27','MBA, Marketing & Human Resource','Sri Venkateswara Institute of Information Technology and Management, Coimbatore','CGPA 7.87 up to the 1st semester'],
+    ['Feb 2026','Build & Launch a Meta Ads Campaign','GUVI, in association with HCL','Workshop on Meta Ads campaign creation with hands-on exposure to digital advertising.'],
+    ['2022-25','Bachelor of Commerce','Karpagam Academy of Higher Education, Coimbatore','CGPA 8.10/10'],
+    ['Aug-Oct 2024','Sales Intern','Athiyan VK Mart, Dharmapuri','POS billing (cash, UPI, card), cash reconciliation and customer queries.'],
+    ['2022','12th, Senior Secondary','Green Park Matric Higher Secondary School, Tamil Nadu State Board','73%'],
+    ['2020','10th, Secondary','Green Park Matric Higher Secondary School, Tamil Nadu State Board','98%']],
+  ach: {
+    'Certifications': [['Meta Ads Campaign Workshop','Build & Launch a Meta Ads Campaign by GUVI, in association with HCL (Feb 2026).','award']],
+    'Achievements': [['Top 500, National Talent Search','Secured a position among the top 500 students in the test conducted by ICAI (2018).','trophy'],['Outstanding Student Award','Awarded for academic excellence at Green Park School (2019).','book'],['Success Award','Awarded by an NGO for overall performance and contribution (2020).','award']],
+    'Activities & Interests': [['Crest India NGO Volunteer','Helped organise and support social initiatives.','heart'],['Catering services (part-time)','Supported event operations and customer service.','users'],['Cricket, Content creation, Travel','Hobbies include playing cricket, creating content in Canva and travelling.','star']]}
+};
+
+/* ---------- icons (simple stroke paths) ---------- */
+const P = {
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+ mega:'<path d="M3 11v2l13 5V6L3 11z"/><path d="M7 14l1 5h3l-1-4"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 1.5 5 5"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ crown:'<path d="M3 18l-1-10 6 4 4-7 4 7 6-4-1 10z"/>',
+ brain:'<path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 0V4a3 3 0 00-3 0zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 0"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.6l6.6-3.2M8.7 13.4l6.6 3.2"/>',
+ check:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6 2 0 3 .3 4 1M16 18l2 2 4-4"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ heart:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>',
+ book:'<path d="M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+ slides:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/>',
+ doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ puzzle:'<path d="M10 3h4v4a2 2 0 104 0h3v5h-3a2 2 0 100 4h3v5H4v-5h4a2 2 0 100-4H4V7h4a2 2 0 002-2z"/>',
+ mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+ trophy:'<path d="M7 4h10v6a5 5 0 01-10 0zM7 6H3v2a4 4 0 004 4M17 6h4v2a4 4 0 01-4 4M12 15v4M8 21h8"/>',
+ file:'<circle cx="11" cy="11" r="6"/><path d="M21 21l-5-5M9 11h4"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ phone:'<path d="M5 3h4l2 5-2 1a11 11 0 006 6l1-2 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/>',
+ pin:'<path d="M12 22s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+ link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+ code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'
+};
+const ic = (k,c='i') => `<svg class="${c}" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${P[k]||''}</svg>`;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const list = (a) => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const title = (t, s) => `<h2 class="title display"><span class="gold-text">${t}</span></h2><p class="sub">${s}</p>`;
+
+/* ---------- build content ---------- */
+document.title = `${D.site} | ${D.name}`;
+$('#isite').textContent = D.site;
+$('#itag').textContent = D.tagline;
+$('#logo').textContent = D.site;
+$('#badge').textContent = D.badge;
+$('#hname').textContent = D.name;
+$('#hintro').textContent = D.intro;
+$('#dl1').href = D.resume;
+$('#iname').innerHTML = D.name.split(' ').map(w => `<span class="w">${[...w].map(c => `<span class="ch">${c}</span>`).join('')}</span>`).join('');
+$('#foot').textContent = `\u00A9 ${new Date().getFullYear()} ${D.name}`;
+
+const initials = D.name.split(' ').map(w => w[0]).slice(0,2).join('');
+const img = new Image(); img.alt = D.name; img.src = D.photo;
+img.onload = () => { $('#photo').innerHTML = ''; $('#photo').appendChild(img); };
+$('#photo').innerHTML = `<span class="display gold-text" title="Add photo.jpg beside index.html">${initials}</span>`;
+
+$('#plist').innerHTML = D.profiles.map((p,i) => `<button class="prof" data-i="${i}"><span class="box">${ic(p.i,'')}</span><span>${p.l}</span><small>${p.n}</small></button>`).join('');
+
+const nav = [['story','My Story'],['expertise','Expertise'],['toolkit','Toolkit'],['projects','Projects'],['education','Education'],['achievements','Achievements'],['contact','Contact']];
+$('#links').innerHTML = nav.map(([i,l]) => `<li><a href="#${i}">${l}</a></li>`).join('') + `<li><button class="btn btn-line" style="padding:.4rem 1rem" id="switch">Switch profile</button></li>`;
+$('#mnav').innerHTML = nav.map(([i,l]) => `<a href="#${i}">${l}</a>`).join('') + `<button class="btn btn-line" id="switch2" style="align-self:flex-start">Switch profile</button>`;
+
+const S = D.story;
+$('#story').innerHTML = title('My Story','Where I come from and where I am heading.') + `<div class="grid g2">
+  <div class="card pad reveal tilt" style="grid-column:1/-1"><div class="t display">About Me</div><p>${esc(S.about)}</p></div>
+  <div class="card pad reveal tilt"><div class="t display">Academic Background</div>${list(S.academic)}</div>
+  <div class="card pad reveal tilt"><div class="t display">Career Aspirations</div><p>${esc(S.aspire)}</p></div>
+  <div class="card pad reveal tilt"><div class="t display">Personal Strengths</div>${list(S.strengths)}</div>
+  <div class="card pad reveal tilt"><div class="t display">Professional Interests</div>${list(S.interests)}</div></div>`;
+
+const grp = (t, a) => `<div style="margin-bottom:3.5rem"><h3 class="group display">${t}</h3><div class="grid g3">${a.map(([n,i]) => `<div class="card pad reveal tilt">${ic(i)}<h4>${esc(n)}</h4></div>`).join('')}</div></div>`;
+$('#expertise').innerHTML = title('My Expertise','The two areas I am specialising in during my MBA.') + grp('Marketing', D.marketing) + grp('Human Resources', D.hr);
+
+$('#toolkit').innerHTML = title('My Professional Toolkit','Tools I use and skills I bring to a team.') +
+  `<div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${D.tools.map(([n,i,note]) => `<div class="card tool reveal tilt"><div class="ic glass">${ic(i)}</div>${esc(n)}${note ? `<small>${esc(note)}</small>` : ''}</div>`).join('')}</div>`;
+
+$('#projects').innerHTML = `<div class="ctrl"><div>${title('My Projects',"Cards marked 'Placeholder' are waiting for your own work. Edit the D object in index.html.")}</div>
+  <div class="arrows"><button class="btn btn-line" id="pl" aria-label="Previous">&#8249;</button><button class="btn btn-line" id="pr" aria-label="Next">&#8250;</button></div></div>
+  <div id="track">${D.projects.map((p,i) => `<article class="card proj">
+    <div class="thumb">${ic('file')}<span class="pill glass l">${esc(p.cat)}</span>${p.ph ? '<span class="pill r">Placeholder</span>' : ''}</div>
+    <div class="body"><h3 class="display" style="font-size:1.5rem;color:#fff;line-height:1.2">${esc(p.title)}</h3>
+    <p>${esc(p.desc)}</p><p><b>Objective: </b>${esc(p.obj)}</p>
+    <p><b>Key findings: </b>${esc(p.find[0])}${p.find.length > 1 ? ` (+${p.find.length-1} more)` : ''}</p>
+    <button class="btn btn-gold view" data-i="${i}">View Project</button></div></article>`).join('')}</div>`;
+
+$('#education').innerHTML = title('My Education','Degrees, workshops and training in order.') +
+  `<div class="tl">${D.edu.map(([y,t,pl,d]) => `<div class="ti reveal"><div class="card pad"><div class="yr">${y}</div><h4 class="display" style="font-size:1.5rem">${esc(t)}</h4><p style="margin-top:.2rem">${esc(pl)}</p><p style="margin-top:.4rem;color:#888">${esc(d)}</p></div></div>`).join('')}</div>`;
+
+$('#achievements').innerHTML = title('Certifications &amp; Achievements','Recognition and activities outside the classroom.') +
+  Object.entries(D.ach).map(([g,a]) => `<div style="margin-bottom:3rem"><h3 class="group display">${g}</h3><div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">${a.map(([t,x,i]) => `<div class="card pad reveal tilt">${ic(i)}<h4>${esc(t)}</h4><p style="margin-top:.4rem">${esc(x)}</p></div>`).join('')}</div></div>`).join('');
+
+const rows = [['mail',D.email,'mailto:'+D.email],['phone',D.phone,'tel:'+D.phone.replace(/\s/g,'')],['link','LinkedIn profile',D.linkedin],D.github&&['code','GitHub profile',D.github],['pin',D.location,'']].filter(Boolean);
+$('#contact').innerHTML = title('Contact','Open to internship and entry-level opportunities in marketing and HR.') + `<div class="grid g2">
+  <div class="card pad reveal">${rows.map(([i,t,h]) => `<div class="row"><span class="ic glass">${ic(i,'')}</span>${h ? `<a href="${esc(h)}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''}>${esc(t)}</a>` : `<span>${esc(t)}</span>`}</div>`).join('')}
+  <a class="btn btn-gold" href="${esc(D.resume)}" download style="margin-top:.6rem">&#8595; Download Resume</a></div>
+  <form class="card pad reveal" id="form"><label>Your name<input required name="n"></label><label>Your email<input required type="email" name="e"></label><label>Message<textarea required rows="4" name="m"></textarea></label><button class="btn btn-gold" type="submit">Send message</button></form></div>`;
+
+/* ---------- behaviour ---------- */
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  location.href = `mailto:${D.email}?subject=${encodeURIComponent('Portfolio message from ' + f.n.value)}&body=${encodeURIComponent(f.m.value + '\n\nFrom: ' + f.n.value + ' (' + f.e.value + ')')}`;
+});
+$('#burger').onclick = () => $('#mnav').classList.toggle('open');
+$('#mnav').addEventListener('click', e => { if (e.target.tagName === 'A') $('#mnav').classList.remove('open'); });
+const showProfiles = () => { scrollTo(0,0); $('#main').style.display = 'none'; $('#profiles').style.display = 'flex'; gsap.fromTo('#profiles',{opacity:0},{opacity:1,duration:.6}); gsap.fromTo('.prof',{y:30,opacity:0},{y:0,opacity:1,stagger:.12,duration:.6,delay:.2}); };
+$('#switch').onclick = showProfiles; $('#switch2').onclick = () => { $('#mnav').classList.remove('open'); showProfiles(); };
+
+const pm = { open(i){ const p = D.projects[i];
+  $('#mbody').innerHTML = `<p style="color:var(--gold);font-size:.9rem">${esc(p.cat)}</p><h3 class="display" style="font-size:2rem;color:#fff;line-height:1.15">${esc(p.title)}</h3>${p.meta?`<p style="color:#888;font-size:.9rem">${esc(p.meta)}</p>`:''}<p style="margin-top:1rem;color:#ccc">${esc(p.desc)}</p><h4 style="color:var(--gold2);margin-top:1.2rem">Objective</h4><p style="color:#ccc">${esc(p.obj)}</p><h4 style="color:var(--gold2);margin-top:1.2rem">Key findings</h4>${list(p.find)}${p.link?`<a class="btn btn-gold" style="margin-top:1.4rem" target="_blank" rel="noopener" href="${esc(p.link)}">Open full project</a>`:''}`;
+  $('#modal').classList.add('open'); }};
+document.addEventListener('click', e => { const b = e.target.closest('.view'); if (b) pm.open(+b.dataset.i); });
+$('#mx').onclick = () => $('#modal').classList.remove('open');
+$('#modal').onclick = e => { if (e.target.id === 'modal') $('#modal').classList.remove('open'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').classList.remove('open'); });
+$('#pl').onclick = () => $('#track').scrollBy({left:-340,behavior:'smooth'});
+$('#pr').onclick = () => $('#track').scrollBy({left:340,behavior:'smooth'});
+
+/* 3D tilt on hover (mouse devices) */
+document.querySelectorAll('.tilt').forEach(el => {
+  el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5; el.style.transform = `perspective(900px) rotateX(${-y*9}deg) rotateY(${x*9}deg)`; });
+  el.addEventListener('mouseleave', () => el.style.transform = '');
+});
+
+/* gold particles */
+const cv = $('#fx'), cx = cv.getContext('2d'); let W, H;
+const fit = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; fit(); addEventListener('resize', fit);
+const ps = Array.from({length: innerWidth < 640 ? 35 : 70}, () => ({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,vy:-(Math.random()*.35+.1),vx:(Math.random()-.5)*.15,a:Math.random()*.6+.2}));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(){ cx.clearRect(0,0,W,H); cx.shadowColor = '#D4AF37'; cx.shadowBlur = 8;
+  for (const p of ps) { p.x += p.vx; p.y += p.vy; if (p.y < -5) { p.y = H+5; p.x = Math.random()*W; }
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fillStyle = `rgba(245,215,110,${p.a})`; cx.fill(); }
+  if (!still) requestAnimationFrame(loop); })();
+
+/* flow: intro -> profiles -> main */
+gsap.registerPlugin(ScrollTrigger);
+let introDone = false;
+function finishIntro(){ if (introDone) return; introDone = true; tl.kill();
+  gsap.to('#intro',{opacity:0,scale:1.08,duration:.7,onComplete:() => { $('#intro').style.display = 'none'; $('#profiles').style.display = 'flex';
+    gsap.fromTo('.prof',{y:30,opacity:0},{y:0,opacity:1,stagger:.12,duration:.6}); }}); }
+const tl = gsap.timeline({onComplete: finishIntro});
+tl.to('#isite',{opacity:1,letterSpacing:'.35em',duration:1.4,ease:'power3.out'})
+  .fromTo('.ch',{y:70,opacity:0,filter:'blur(14px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.9,stagger:.05,ease:'power4.out'},'-=.6')
+  .to('.line',{scaleX:1,duration:1,ease:'power2.inOut'},'-=.4')
+  .to('#itag',{opacity:1,duration:.8},'-=.3').to({},{duration:.8});
+$('#skip').onclick = finishIntro;
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('.prof'); if (!b) return;
+  const p = D.profiles[+b.dataset.i];
+  gsap.to('#profiles',{opacity:0,y:-30,duration:.5,onComplete:() => {
+    $('#profiles').style.display = 'none'; gsap.set('#profiles',{y:0});
+    $('#main').style.display = 'block'; gsap.fromTo('#main',{opacity:0},{opacity:1,duration:.8});
+    setupScroll(); setTimeout(() => document.getElementById(p.t).scrollIntoView({behavior:'smooth'}), 500); }});
+});
+
+let scrollReady = false;
+function setupScroll(){
+  if (scrollReady) { ScrollTrigger.refresh(); return; } scrollReady = true;
+  document.querySelectorAll('h2.title span').forEach(s => gsap.fromTo(s,{yPercent:110},{yPercent:0,duration:1,ease:'power4.out',scrollTrigger:{trigger:s,start:'top 88%',once:true}}));
+  ScrollTrigger.batch('.reveal',{start:'top 90%',once:true,onEnter:els => gsap.to(els,{opacity:1,y:0,duration:.7,stagger:.1,ease:'power2.out'})});
+  gsap.from('#hero .badge,#hero h1,#hero .btn',{opacity:0,y:30,stagger:.12,duration:.8,delay:.3});
+}
+</script>
+</body>
+</html>
